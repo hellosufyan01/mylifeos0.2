@@ -22,6 +22,12 @@ class ApplicationTests(unittest.TestCase):
     def setUp(self):
         self.client = project.app.test_client()
 
+    def test_wsgi_entry_point(self):
+        from wsgi import application
+        self.assertIs(application, project.app)
+        self.assertEqual(application.test_client().get("/health").status_code, 200)
+        self.assertEqual(application.test_client().get("/").status_code, 200)
+
     def test_pages(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         for key, _, _ in project.NAV:

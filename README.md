@@ -1,5 +1,7 @@
 # MyLife OS 0.2
 
+For hosting on PythonAnywhere, see [PythonAnywhere deployment guide](PYTHONANYWHERE.md).
+
 A local, single-person life management application built with Flask, SQLite and Flask-SQLAlchemy. This folder is independent of Version 0.1. It contains no Git remote and uses its own database, mylife_v02.db.
 
 ## Start on Windows
